@@ -12,10 +12,11 @@ export default function Layout() {
         <b className="mr-4 text-2xl text-white">LCFMS</b>
         <NavLink to="/" end className={link}>Facilities</NavLink>
         <NavLink to="/bookings" className={link}>My bookings</NavLink>
-        <NavLink to="/complaints" className={link}>Complaints</NavLink>
+        <NavLink to="/complaints" className={link}>My tickets</NavLink>
         {admin && <NavLink to="/admin/facilities" className={link}>Manage facilities</NavLink>}
         {admin && <NavLink to="/admin/bookings" className={link}>Requests</NavLink>}
-        {admin && <NavLink to="/admin/complaints" className={link}>Manage complaints</NavLink>}
+        {admin && <NavLink to="/admin/complaints" className={link}>All tickets</NavLink>}
+        {admin && <NavLink to="/admin/tasks" className={link}>Maintenance</NavLink>}
         <span className="ml-auto text-white">{profile.full_name}</span>
         <button className="btn" onClick={() => supabase.auth.signOut()}>Log out</button>
       </nav>

@@ -10,6 +10,7 @@ import Complaints from './pages/Complaints'
 import ManageFacilities from './pages/admin/ManageFacilities'
 import Bookings from './pages/admin/Bookings'
 import ManageComplaints from './pages/admin/ManageComplaints'
+import Tasks from './pages/admin/Tasks'
 
 function Protected({ role }) {
   const { session, profile, loading } = useAuth()
@@ -34,6 +35,7 @@ export default function App() {
             <Route path="/admin/facilities" element={<ManageFacilities />} />
             <Route path="/admin/bookings" element={<Bookings />} />
             <Route path="/admin/complaints" element={<ManageComplaints />} />
+            <Route path="/admin/tasks" element={<Tasks />} />
           </Route>
         </Route>
       </Route>
