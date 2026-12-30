@@ -4,7 +4,10 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Facilities from './pages/Facilities'
+import BookFacility from './pages/BookFacility'
+import MyBookings from './pages/MyBookings'
 import ManageFacilities from './pages/admin/ManageFacilities'
+import Bookings from './pages/admin/Bookings'
 
 function Protected({ role }) {
   const { session, profile, loading } = useAuth()
@@ -22,8 +25,11 @@ export default function App() {
       <Route element={<Protected />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Facilities />} />
+          <Route path="/book/:id" element={<BookFacility />} />
+          <Route path="/bookings" element={<MyBookings />} />
           <Route element={<Protected role="admin" />}>
             <Route path="/admin/facilities" element={<ManageFacilities />} />
+            <Route path="/admin/bookings" element={<Bookings />} />
           </Route>
         </Route>
       </Route>

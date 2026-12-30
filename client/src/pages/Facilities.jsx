@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 export default function Facilities() {
@@ -29,6 +30,7 @@ export default function Facilities() {
             <p>{f.location} · up to {f.capacity}</p>
             <p className="font-bold text-brand-700">RM {f.rental_rate} / hour</p>
             <span className="rounded-full bg-brand-100 px-3 py-1 text-sm">{f.status}</span>
+            {f.status === 'available' && <Link to={`/book/${f.facility_id}`} className="btn block text-center">Book</Link>}
           </article>
         ))}
       </div>
