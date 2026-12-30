@@ -6,9 +6,11 @@ import Register from './pages/Register'
 import Facilities from './pages/Facilities'
 import BookFacility from './pages/BookFacility'
 import MyBookings from './pages/MyBookings'
+import MyPayments from './pages/MyPayments'
 import Complaints from './pages/Complaints'
 import ManageFacilities from './pages/admin/ManageFacilities'
 import Bookings from './pages/admin/Bookings'
+import Payments from './pages/admin/Payments'
 import ManageComplaints from './pages/admin/ManageComplaints'
 import Tasks from './pages/admin/Tasks'
 
@@ -30,13 +32,16 @@ export default function App() {
           <Route path="/" element={<Facilities />} />
           <Route path="/book/:id" element={<BookFacility />} />
           <Route path="/bookings" element={<MyBookings />} />
+          <Route path="/payments" element={<MyPayments />} />
           <Route path="/complaints" element={<Complaints />} />
           <Route element={<Protected role="admin" />}>
             <Route path="/admin/facilities" element={<ManageFacilities />} />
             <Route path="/admin/bookings" element={<Bookings />} />
+            <Route path="/admin/payments" element={<Payments />} />
             <Route path="/admin/complaints" element={<ManageComplaints />} />
             <Route path="/admin/tasks" element={<Tasks />} />
           </Route>
+          <Route path="*" element={<p className="p-4">Page not found.</p>} />
         </Route>
       </Route>
     </Routes></BrowserRouter></AuthProvider>

@@ -21,7 +21,7 @@ export default function MyBookings() {
       <h1 className="text-3xl font-bold text-brand-900">My bookings</h1>
       {list.length === 0 && <p>No bookings yet.</p>}
       {list.map(b => (
-        <div key={b.booking_id} className="card">
+        <div key={b.booking_id} className="card space-y-2">
           <b>{b.facilities?.name}</b>
           <p>{b.booking_date}, {b.start_time.slice(0, 5)} to {b.end_time.slice(0, 5)}</p>
           <p>Status: {b.status} {b.reject_reason && `(${b.reject_reason})`}</p>

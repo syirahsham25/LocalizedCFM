@@ -1,9 +1,21 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Component } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 
+// shows the error inside the page, so the navigation bar stays
+class PageError extends Component {
+  state = { error: null }
+  static getDerivedStateFromError(error) { return { error } }
+  render() {
+    if (this.state.error) return <p role="alert" className="p-4 text-red-600">This page has an error: {this.state.error.message}</p>
+    return this.props.children
+  }
+}
+
 export default function Layout() {
   const { profile } = useAuth()
+  const { pathname } = useLocation()
   const link = ({ isActive }) => `rounded-lg px-3 py-2 ${isActive ? 'bg-white text-brand-900' : 'text-white'}`
   const admin = profile.role === 'admin'
   return (
@@ -12,15 +24,17 @@ export default function Layout() {
         <b className="mr-4 text-2xl text-white">LCFMS</b>
         <NavLink to="/" end className={link}>Facilities</NavLink>
         <NavLink to="/bookings" className={link}>My bookings</NavLink>
+        <NavLink to="/payments" className={link}>My payments</NavLink>
         <NavLink to="/complaints" className={link}>My tickets</NavLink>
         {admin && <NavLink to="/admin/facilities" className={link}>Manage facilities</NavLink>}
         {admin && <NavLink to="/admin/bookings" className={link}>Requests</NavLink>}
+        {admin && <NavLink to="/admin/payments" className={link}>Payment records</NavLink>}
         {admin && <NavLink to="/admin/complaints" className={link}>All tickets</NavLink>}
-        {admin && <NavLink to="/admin/tasks" className={link}>Maintenance</NavLink>}
+        {admin && <NavLink to="/admin/tasks" className={link}>Tasks</NavLink>}
         <span className="ml-auto text-white">{profile.full_name}</span>
         <button className="btn" onClick={() => supabase.auth.signOut()}>Log out</button>
       </nav>
-      <Outlet />
+      <PageError key={pathname}><Outlet /></PageError>
     </>
   )
 }
