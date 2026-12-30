@@ -8,6 +8,7 @@ import BookFacility from './pages/BookFacility'
 import MyBookings from './pages/MyBookings'
 import MyPayments from './pages/MyPayments'
 import Complaints from './pages/Complaints'
+import Dashboard from './pages/admin/Dashboard'
 import ManageFacilities from './pages/admin/ManageFacilities'
 import Bookings from './pages/admin/Bookings'
 import Payments from './pages/admin/Payments'
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/payments" element={<MyPayments />} />
           <Route path="/complaints" element={<Complaints />} />
           <Route element={<Protected role="admin" />}>
+            <Route path="/admin/dashboard" element={<Dashboard />} />
             <Route path="/admin/facilities" element={<ManageFacilities />} />
             <Route path="/admin/bookings" element={<Bookings />} />
             <Route path="/admin/payments" element={<Payments />} />

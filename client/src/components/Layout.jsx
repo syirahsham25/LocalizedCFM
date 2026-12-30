@@ -3,7 +3,6 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 
-// shows the error inside the page, so the navigation bar stays
 class PageError extends Component {
   state = { error: null }
   static getDerivedStateFromError(error) { return { error } }
@@ -26,6 +25,7 @@ export default function Layout() {
         <NavLink to="/bookings" className={link}>My bookings</NavLink>
         <NavLink to="/payments" className={link}>My payments</NavLink>
         <NavLink to="/complaints" className={link}>My tickets</NavLink>
+        {admin && <NavLink to="/admin/dashboard" className={link}>Dashboard</NavLink>}
         {admin && <NavLink to="/admin/facilities" className={link}>Manage facilities</NavLink>}
         {admin && <NavLink to="/admin/bookings" className={link}>Requests</NavLink>}
         {admin && <NavLink to="/admin/payments" className={link}>Payment records</NavLink>}
