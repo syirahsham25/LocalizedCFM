@@ -31,6 +31,7 @@ export default function Layout() {
         {admin && <NavLink to="/admin/payments" className={link}>Payment records</NavLink>}
         {admin && <NavLink to="/admin/complaints" className={link}>All tickets</NavLink>}
         {admin && <NavLink to="/admin/tasks" className={link}>Tasks</NavLink>}
+        {admin && <NavLink to="/admin/visits" className={link}>Community visits</NavLink>}
         <span className="ml-auto text-white">{profile.full_name}</span>
         <button className="btn" onClick={() => supabase.auth.signOut()}>Log out</button>
       </nav>

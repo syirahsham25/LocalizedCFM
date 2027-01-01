@@ -14,6 +14,7 @@ import Bookings from './pages/admin/Bookings'
 import Payments from './pages/admin/Payments'
 import ManageComplaints from './pages/admin/ManageComplaints'
 import Tasks from './pages/admin/Tasks'
+import Visits from './pages/admin/Visits'
 
 function Protected({ role }) {
   const { session, profile, loading } = useAuth()
@@ -42,6 +43,7 @@ export default function App() {
             <Route path="/admin/payments" element={<Payments />} />
             <Route path="/admin/complaints" element={<ManageComplaints />} />
             <Route path="/admin/tasks" element={<Tasks />} />
+            <Route path="/admin/visits" element={<Visits />} />
           </Route>
           <Route path="*" element={<p className="p-4">Page not found.</p>} />
         </Route>
