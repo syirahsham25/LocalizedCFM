@@ -16,7 +16,6 @@ export default function Facilities() {
   const group = f => f.category || 'Other'
   const categories = [...new Set(list.map(group))].sort()
   const types = [...new Set(list.filter(f => !category || group(f) === category).map(f => f.type))].sort()
-  // one card for each venue and type; "location" holds the venue name
   const venues = Object.values(list.reduce((all, f) => {
     const key = `${f.location}|${f.type}`
     all[key] ??= { key, name: f.location || f.name, type: f.type, category: group(f), courts: [] }

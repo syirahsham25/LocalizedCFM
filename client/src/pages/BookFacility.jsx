@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
-// change these to your real operating hours (24-hour clock)
 const OPEN = 8, CLOSE = 23
 const DURATIONS = [1, 1.5, 2, 2.5, 3, 3.5, 4]
 const STARTS = Array.from({ length: (CLOSE - OPEN) * 2 }, (_, i) => OPEN + i / 2)
@@ -26,7 +25,6 @@ export default function BookFacility() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
-  // courts = all facilities with the same type and location as the one clicked
   useEffect(() => {
     supabase.from('facilities').select('*').neq('status', 'inactive').order('name')
       .then(({ data }) => {

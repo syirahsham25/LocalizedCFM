@@ -34,7 +34,6 @@ export default function Register() {
       if (res.error.code === 'user_already_exists') return setError('This email is already registered.')
       return setError(res.error.message)
     }
-    // With email verification on, a duplicate comes back as a user with no identities
     if (res.data.user?.identities?.length === 0) return setError('This email is already registered.')
     if (!res.data.session) setSentTo(email)
   }

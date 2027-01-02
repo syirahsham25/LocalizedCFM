@@ -13,7 +13,6 @@ class PageError extends Component {
   }
 }
 
-// [heading, admin only, links]
 const menu = [
   ['Overview', true, [['/admin/dashboard', 'Dashboard', LayoutDashboard]]],
   ['My services', false, [['/', 'Facilities', Building2], ['/bookings', 'My bookings', CalendarDays],
