@@ -1,40 +1,64 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { useAuth } from '../context/AuthContext'
+import { checkDetails, checkPassword, passwordHint } from '../lib/validate'
+import AuthCard from '../components/AuthCard'
 
 const fields = [
   ['full_name', 'Full name', 'text'], ['email', 'Email', 'email'],
   ['contact_no', 'Contact number', 'tel'], ['address', 'Address', 'text'],
-  ['password', 'Password (at least 8 characters)', 'password'],
+  ['password', `Password (${passwordHint.toLowerCase()})`, 'password'],
+  ['confirm', 'Confirm password', 'password'],
 ]
 
 export default function Register() {
+  const { session } = useAuth()
   const [error, setError] = useState('')
+  const [sentTo, setSentTo] = useState('')
+  const [busy, setBusy] = useState(false)
+
   async function submit(e) {
     e.preventDefault()
-    const { email, password, invite, ...data } = Object.fromEntries(new FormData(e.target))
-    const { error } = await supabase.auth.signUp({ email, password, options: { data } })
-    if (error) return setError(error.message)
-    if (invite) {
-      const { data: ok } = await supabase.rpc('claim_admin', { invite: invite.trim() })
-      if (!ok) alert('Admin code not accepted. You are registered as a resident.')
+    const { email, password, confirm, ...data } = Object.fromEntries(new FormData(e.target))
+    const problem = checkDetails(data) || checkPassword(password, confirm)
+    if (problem) return setError(problem)
+    for (const key in data) data[key] = data[key].trim()
+    setBusy(true); setError('')
+    const res = await supabase.auth.signUp({
+      email: email.trim(), password, options: { data, emailRedirectTo: `${window.location.origin}/` } })
+    setBusy(false)
+    if (res.error) {
+      if (data.invite && res.error.message.includes('Database error'))
+        return setError('That admin code is not valid or has already been used.')
+      if (res.error.code === 'user_already_exists') return setError('This email is already registered.')
+      return setError(res.error.message)
     }
-    window.location.assign('/')
+    // With email verification on, a duplicate comes back as a user with no identities
+    if (res.data.user?.identities?.length === 0) return setError('This email is already registered.')
+    if (!res.data.session) setSentTo(email)
   }
+
+  if (session) return <Navigate to="/" replace />
+  if (sentTo) return (
+    <AuthCard title="Check your email">
+      <p>We sent a verification link to <b>{sentTo}</b>. Click it to activate your account.</p>
+      <p><Link to="/login" className="text-brand-700 underline">Back to sign in</Link></p>
+    </AuthCard>
+  )
   return (
-    <div className="min-h-screen grid place-items-center bg-gradient-to-br from-brand-900 to-brand-600 p-4">
-      <form onSubmit={submit} className="card w-full max-w-md space-y-3">
-        <h1 className="text-3xl font-bold text-brand-900">Create account</h1>
+    <AuthCard title="Create account">
+      <form onSubmit={submit} className="space-y-3">
         {fields.map(([name, label, type]) => (
           <label key={name} className="block">{label}
-            <input name={name} type={type} required minLength={name === 'password' ? 8 : undefined} className="input" />
+            <input name={name} type={type} required className="input" />
           </label>
         ))}
         <label className="block">Admin code (admins only)<input name="invite" className="input" /></label>
         {error && <p role="alert" className="text-red-600">{error}</p>}
-        <button className="btn w-full">Register</button>
-        <p><Link to="/login" className="text-brand-700 underline">I already have an account</Link></p>
+        <button className="btn w-full" disabled={busy}>{busy ? 'Registering...' : 'Register'}</button>
       </form>
-    </div>
+      <p><Link to="/login" className="text-brand-700 underline">I already have an account</Link></p>
+    </AuthCard>
   )
 }

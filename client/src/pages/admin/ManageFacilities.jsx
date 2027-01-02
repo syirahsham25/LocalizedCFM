@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabase'
 const fields = [['name', 'Name'], ['type', 'Type'], ['location', 'Location'],
   ['description', 'Description'], ['capacity', 'Capacity', 'number'],
   ['operating_hours', 'Operating hours'], ['rental_rate', 'Rate per hour (RM)', 'number'],
-  ['deposit_amount', 'Deposit (RM)', 'number']]
+  ['deposit_amount', 'Deposit (RM)', 'number'], ['category', 'Category']]
 
 export default function ManageFacilities() {
   const [list, setList] = useState([])
