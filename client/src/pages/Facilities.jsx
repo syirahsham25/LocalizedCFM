@@ -8,21 +8,22 @@ export default function Facilities() {
   const [type, setType] = useState('')
   const [category, setCategory] = useState('')
   useEffect(() => {
-    supabase.from('facilities').select('*').neq('status', 'inactive').order('location').order('name')
+    supabase.from('facilities').select('*, facility_categories(categories(name))').neq('status', 'inactive').order('location').order('name')
       .then(({ data }) => setList(data ?? []))
   }, [])
   if (!list) return <p className="p-4">Loading...</p>
 
-  const group = f => f.category || 'Other'
-  const categories = [...new Set(list.map(group))].sort()
-  const types = [...new Set(list.filter(f => !category || group(f) === category).map(f => f.type))].sort()
+  const cats = f => f.facility_categories.map(x => x.categories.name)
+  const categories = [...new Set(list.flatMap(cats))].sort()
+  const types = [...new Set(list.filter(f => !category || cats(f).includes(category)).map(f => f.type))].sort()
   const venues = Object.values(list.reduce((all, f) => {
     const key = `${f.location}|${f.type}`
-    all[key] ??= { key, name: f.location || f.name, type: f.type, category: group(f), courts: [] }
+    all[key] ??= { key, name: f.location || f.name, type: f.type, categories: new Set(), courts: [] }
+    cats(f).forEach(c => all[key].categories.add(c))
     all[key].courts.push(f)
     return all
   }, {}))
-  const shown = venues.filter(v => (!category || v.category === category) && (!type || v.type === type) &&
+  const shown = venues.filter(v => (!category || v.categories.has(category)) && (!type || v.type === type) &&
     `${v.name} ${v.type}`.toLowerCase().includes(q.toLowerCase()))
 
   return (
